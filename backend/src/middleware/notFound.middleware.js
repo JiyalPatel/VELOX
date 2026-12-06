@@ -1,0 +1,10 @@
+/**
+ * 404 Not Found middleware for unmatched routes.
+ */
+export function notFoundHandler(req, res, next) {
+  res.status(404).json({
+    status: 'error',
+    message: `Not Found - ${req.method} ${req.originalUrl}`,
+  });
+}
+
