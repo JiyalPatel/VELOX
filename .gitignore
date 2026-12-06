@@ -34,4 +34,5 @@ build/
 # Local agent rules & internal documentation (excluded from GitHub repo)
 docs/
 .agents/
+AGENTS.md
 

@@ -1,45 +1,122 @@
-# VELOX — Project Documentation
+# VELOX — URL Shortener, Custom QR Studio & Click Analytics
 
-This package contains the initial project brief, architecture notes, roadmap, persistent agent context, and Antigravity rules for VELOX.
+VELOX is a full-stack MERN web application that combines fast URL shortening, a browser-based customizable QR code studio, and click analytics in a clean, editorial workspace.
 
-## Start here
+---
 
-1. Open the VELOX repository as the Antigravity workspace.
-2. Place the contents of this package at the repository root, preserving hidden folders such as `.agents/`.
-3. Keep `AGENTS.md` at the repository root.
-4. Review `docs/PROJECT_BRIEF.md` and `docs/agent/PROJECT_STATE.md`.
-5. Ask the agent to read the project instructions and summarize the current constraints before it changes application code.
+## Features
 
-## Documentation map
+- **Google OAuth Authentication:** Sign in securely with Google OAuth 2.0 and MongoDB-backed server-side HTTP-only sessions (no passwords stored).
+- **URL Management:** Create short links with random base62 codes or custom aliases (with live availability checks), set optional titles and expiry dates, search/filter links, toggle active status, and edit or delete destinations.
+- **Fast Short-Link Redirection (`/s/:shortCode`):** Validates link existence, active status, and expiry before redirecting via HTTP `302`, with friendly error pages for invalid, disabled, or expired links.
+- **Custom QR Studio & Library:** Generate QR codes client-side using `qr-code-styling` with customizable dot patterns, eye shapes, colors, linear gradients, center logo uploads, frames, and CTA text. Export as PNG or SVG and save configurations to your library.
+- **Click Analytics & Dashboard:** Track daily click trends, device types, browsers, top referrers, and popular links powered by MongoDB aggregation pipelines and Recharts visualizations.
+- **Security & Account Controls:** Request validation with Zod, Helmet security headers, endpoint rate limiting, strict resource ownership checks, and permanent account deletion with cascading data cleanup.
 
-| File | Purpose |
-|---|---|
-| `AGENTS.md` | Main operating instructions for the agent |
-| `.agents/rules/development.md` | Engineering workflow and code quality |
-| `.agents/rules/architecture.md` | Stack and architecture constraints |
-| `.agents/rules/ui-design.md` | VELOX visual identity and UI standards |
-| `.agents/rules/security.md` | Security and privacy requirements |
-| `.agents/rules/git.md` | Single-main-branch and approval-controlled commits |
-| `docs/PROJECT_BRIEF.md` | Canonical product scope, stack and brand |
-| `docs/ARCHITECTURE.md` | Intended system architecture |
-| `docs/ROADMAP.md` | Phased implementation plan |
-| `docs/CHANGELOG.md` | User-visible changes |
-| `docs/agent/PROJECT_STATE.md` | Current verified development snapshot |
-| `docs/agent/SESSION_LOG.md` | Append-only session history |
-| `docs/agent/DECISIONS.md` | Confirmed decisions and open questions |
-| `docs/reference/original-project-context.md` | Archived user-provided specification |
+---
 
-## Session workflow
+## Tech Stack
 
-At the beginning of a session, the agent should read `AGENTS.md`, the project brief, current project state and the relevant roadmap/architecture/rules.
+### Frontend
+- **React 19** + **Vite** (JavaScript)
+- **Tailwind CSS 4** (`@tailwindcss/vite`)
+- **React Router 7**
+- **Axios** (centralized credentialed API client)
+- **Recharts** (click trends & link performance charts)
+- **`qr-code-styling`** (client-side QR generation & PNG/SVG export)
+- **Lucide React** (icons)
 
-At the end of a meaningful session, it should update the living project state, append a session log entry, and update other documents only when the implementation or decisions have changed.
+### Backend
+- **Node.js** + **Express.js** (ES Modules)
+- **MongoDB Atlas** + **Mongoose**
+- **Passport.js** (`passport-google-oauth20`)
+- **`express-session`** + **`connect-mongo`** (persistent server-side sessions)
+- **Zod** (request validation)
+- **Helmet** & **`express-rate-limit`** (security headers & abuse protection)
+- **`ua-parser-js`** (device & browser parsing)
 
-## Git policy
+---
 
-VELOX uses a single `main` branch. Commits are grouped by completed logical task and use Conventional Commit messages. The agent must show the diff, checks and proposed commit message and obtain explicit approval before each commit. No automatic push.
+## Project Structure
 
-## Important note
+```text
+VELOX/
+├── backend/
+│   ├── src/
+│   │   ├── config/          # Env loader, MongoDB connection, Passport, Session store
+│   │   ├── models/          # User, Link, ClickEvent, QRDesign
+│   │   ├── routes/          # Auth, Links, Redirects, Analytics, QR, Dashboard, Health
+│   │   ├── controllers/     # HTTP request/response handlers
+│   │   ├── services/        # Business logic & MongoDB aggregations
+│   │   ├── middleware/      # Auth guard, Zod validation, rate limits, error handling
+│   │   ├── utils/           # URL normalization & short-code generation
+│   │   ├── app.js
+│   │   └── server.js
+│   ├── .env.example
+│   └── package.json
+└── frontend/
+    ├── src/
+    │   ├── components/      # Reusable UI, Recharts, and QR preview components
+    │   ├── context/         # AuthContext
+    │   ├── hooks/           # useAuth
+    │   ├── layouts/         # Responsive DashboardLayout
+    │   ├── pages/           # Landing, Login, Dashboard, Links, QRStudio, QRLibrary, Analytics, Settings
+    │   ├── services/        # Centralized Axios client & API modules
+    │   ├── App.jsx
+    │   └── main.jsx
+    ├── .env.example
+    └── package.json
+```
 
-These Markdown files are project instructions and documentation, not an enforcement mechanism. Review agent changes, tests and Git diffs. Keep this documentation synchronized with the actual repository.
+---
 
+## API Overview
+
+| Group | Endpoints | Description |
+|---|---|---|
+| **Health** | `GET /api/health` | Service & database status |
+| **Auth** | `GET /auth/google`, `GET /auth/google/callback`, `GET /auth/me`, `POST /auth/logout`, `DELETE /auth/account` | Google OAuth login, session check, logout, and account deletion |
+| **Links** | `POST /api/links`, `GET /api/links`, `GET /api/links/check-alias`, `GET /api/links/:id`, `PATCH /api/links/:id`, `DELETE /api/links/:id` | Create, search, check alias, update, and delete short links |
+| **Redirect** | `GET /s/:shortCode` | Resolve short link, log click event, and redirect (`302`) |
+| **Analytics** | `GET /api/analytics/overview`, `GET /api/analytics/trends`, `GET /api/analytics/links/:id` | Click trends and device/browser/referrer breakdowns |
+| **QR Designs** | `POST /api/qr`, `GET /api/qr`, `GET /api/qr/:id`, `PATCH /api/qr/:id`, `DELETE /api/qr/:id` | Save, list, update, and delete QR styling configurations |
+| **Dashboard** | `GET /api/dashboard/overview`, `GET /api/dashboard/recent-links`, `GET /api/dashboard/popular-links`, `GET /api/dashboard/activity` | User-scoped summary metrics and recent activity |
+
+---
+
+## Getting Started (Local Development)
+
+### Prerequisites
+- **Node.js** (v20+ recommended)
+- **MongoDB Atlas** cluster (with your IP whitelisted in Network Access)
+- **Google Cloud Console** OAuth 2.0 Client ID & Secret
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/JiyalPatel/VELOX.git
+cd VELOX
+```
+
+### 2. Configure and start the Backend
+```bash
+cd backend
+npm install
+cp .env.example .env
+```
+Update `backend/.env` with your MongoDB Atlas URI, `SESSION_SECRET`, and Google OAuth credentials (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_CALLBACK_URL=http://localhost:5000/auth/google/callback`), then start the server:
+```bash
+npm run dev
+```
+
+### 3. Configure and start the Frontend
+```bash
+cd ../frontend
+npm install
+cp .env.example .env
+```
+Ensure `frontend/.env` points to your backend (`VITE_API_URL=http://localhost:5000`), then start Vite:
+```bash
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser.
