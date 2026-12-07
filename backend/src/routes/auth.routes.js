@@ -33,13 +33,13 @@ router.get(
   authLimiter,
   ensureGoogleOAuthConfigured,
   (req, res, next) => {
-    const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+    const clientUrl = (process.env.CLIENT_URL || 'http://localhost:5173').replace(/\/+$/, '');
     passport.authenticate('google', {
       failureRedirect: `${clientUrl}/login?error=oauth_failed`,
     })(req, res, next);
   },
   (req, res) => {
-    const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+    const clientUrl = (process.env.CLIENT_URL || 'http://localhost:5173').replace(/\/+$/, '');
     res.redirect(`${clientUrl}/dashboard`);
   }
 );

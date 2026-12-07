@@ -21,7 +21,7 @@ function renderErrorPage(status, title, message) {
     <span class="badge">VELOX &middot; ${status}</span>
     <h1>${title}</h1>
     <p>${message}</p>
-    <a href="${process.env.CLIENT_URL || 'http://localhost:5173'}">Go to VELOX</a>
+    <a href="${(process.env.CLIENT_URL || 'http://localhost:5173').replace(/\/+$/, '')}">Go to VELOX</a>
   </main>
 </body>
 </html>`;

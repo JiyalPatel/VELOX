@@ -19,10 +19,12 @@ export function createApp() {
     app.set('trust proxy', 1);
   }
 
+  const clientUrl = (process.env.CLIENT_URL || 'http://localhost:5173').replace(/\/+$/, '');
+
   // Security & request parsing middleware
   app.use(helmet());
   app.use(cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin: clientUrl,
     credentials: true,
   }));
 
