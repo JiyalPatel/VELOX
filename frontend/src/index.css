@@ -30,3 +30,97 @@
     color: #ffffff;
   }
 }
+
+@keyframes velox-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes velox-float-pill {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes velox-float-qr {
+  0%, 100% {
+    transform: translateY(0px) rotate(6deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(4deg);
+  }
+}
+
+@keyframes velox-twinkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.22) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+@keyframes velox-orbit-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes velox-meridian-drift {
+  0%, 100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.92);
+  }
+}
+
+.animate-velox-fade-up {
+  animation: velox-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-velox-float-pill {
+  animation: velox-float-pill 5.2s ease-in-out infinite;
+}
+
+.animate-velox-float-qr {
+  animation: velox-float-qr 6s ease-in-out infinite;
+}
+
+.animate-velox-twinkle {
+  animation: velox-twinkle 3.8s ease-in-out infinite;
+}
+
+.animate-velox-orbit-flow {
+  animation: velox-orbit-flow 4s linear infinite;
+}
+
+.animate-velox-meridian {
+  transform-origin: center;
+  animation: velox-meridian-drift 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-velox-fade-up,
+  .animate-velox-float-pill,
+  .animate-velox-float-qr,
+  .animate-velox-twinkle,
+  .animate-velox-orbit-flow,
+  .animate-velox-meridian {
+    animation: none !important;
+  }
+}

@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Link2, QrCode, BarChart3 } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import BrandMark from '../components/common/BrandMark.jsx';
+import HeroGlobeVisual from '../components/common/HeroGlobeVisual.jsx';
+import FeatureShowcase from '../components/common/FeatureShowcase.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { getGoogleLoginUrl } from '../services/auth.js';
 
@@ -8,9 +10,9 @@ export default function Landing() {
   const { user, loading } = useAuth();
 
   return (
-    <div className="min-h-screen bg-cream text-ink flex flex-col">
+    <div className="min-h-screen bg-cream text-ink flex flex-col overflow-x-clip">
       {/* Header */}
-      <header className="border-b border-border/80">
+      <header className="border-b border-border/80 bg-cream/90 backdrop-blur-sm sticky top-0 z-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <BrandMark to="/" />
           <div className="flex items-center gap-3">
@@ -36,78 +38,104 @@ export default function Landing() {
 
       {/* Hero */}
       <main className="flex-1">
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-20 sm:pt-24 sm:pb-28">
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent mb-5">
-              Short Links &middot; Custom QR Studio &middot; Analytics
-            </p>
-            <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.05] tracking-tight text-ink mb-6">
-              Precision links and editorial QR codes, built for craft.
-            </h1>
-            <p className="text-lg sm:text-xl text-ink-muted leading-relaxed mb-10 max-w-2xl">
-              VELOX pairs fast, reliable URL shortening with a customizable browser-side QR studio and clean click analytics—all in one focused workspace.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4">
-              {!loading && user ? (
-                <Link
-                  to="/dashboard"
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-accent text-white font-medium hover:bg-accent-hover transition-colors"
-                >
-                  <span>Go to Dashboard</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              ) : (
-                <a
-                  href={getGoogleLoginUrl()}
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-accent text-white font-medium hover:bg-accent-hover transition-colors"
-                >
-                  <span>Continue with Google</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-              )}
-              <Link
-                to="/login"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-border bg-surface text-ink font-medium hover:bg-surface-muted transition-colors"
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:min-h-[calc(100vh-4rem)] flex items-center">
+          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            {/* Left Copy */}
+            <div className="lg:col-span-7">
+              <div
+                className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-surface text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-6 animate-velox-fade-up"
               >
-                <span>Learn more</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Feature Pillars */}
-          <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl border border-border bg-surface">
-              <div className="w-10 h-10 rounded-lg bg-cream border border-border flex items-center justify-center mb-4">
-                <Link2 className="w-5 h-5 text-accent" />
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Short Links &middot; Custom QR Studio &middot; Analytics</span>
               </div>
-              <h2 className="text-lg font-semibold mb-2">Managed Short Links</h2>
-              <p className="text-sm text-ink-muted leading-relaxed">
-                Generate random codes or custom aliases, set expiry dates, toggle active status, and edit destinations anytime.
+
+              <h1
+                className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.08] tracking-tight text-ink mb-6 animate-velox-fade-up"
+                style={{ animationDelay: '80ms' }}
+              >
+                Precision links and editorial QR codes, built for craft.
+              </h1>
+
+              <p
+                className="text-base sm:text-lg text-ink-muted leading-relaxed mb-8 max-w-xl animate-velox-fade-up"
+                style={{ animationDelay: '160ms' }}
+              >
+                VELOX pairs fast, reliable URL shortening with a customizable browser-side QR studio and clean click analytics.
               </p>
+
+              <div
+                className="flex flex-wrap items-center gap-4 animate-velox-fade-up"
+                style={{ animationDelay: '240ms' }}
+              >
+                {!loading && user ? (
+                  <Link
+                    to="/dashboard"
+                    className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-accent text-white font-medium hover:bg-accent-hover transition-all hover:-translate-y-0.5"
+                  >
+                    <span>Go to Dashboard</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                ) : (
+                  <a
+                    href={getGoogleLoginUrl()}
+                    className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-accent text-white font-medium hover:bg-accent-hover transition-all hover:-translate-y-0.5"
+                  >
+                    <span>Continue with Google</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                )}
+                {!loading && user ? (
+                  <Link
+                    to="/links"
+                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-border bg-surface text-ink font-medium hover:bg-surface-muted transition-colors"
+                  >
+                    <span>Manage Links</span>
+                  </Link>
+                ) : (
+                  <a
+                    href="#features"
+                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-border bg-surface text-ink font-medium hover:bg-surface-muted transition-colors"
+                  >
+                    <span>Explore features</span>
+                  </a>
+                )}
+              </div>
+
+              {/* Spec Strip */}
+              <div
+                className="mt-10 pt-6 border-t border-border/80 flex flex-wrap items-center gap-x-8 gap-y-3 text-xs text-ink-muted animate-velox-fade-up"
+                style={{ animationDelay: '320ms' }}
+              >
+                <div className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                  <span className="font-mono">HTTP 302</span>
+                  <span>Instant Redirects</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                  <span className="font-mono">PNG / SVG</span>
+                  <span>Vector QR Exports</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                  <span className="font-mono">Google OAuth</span>
+                  <span>Zero Passwords</span>
+                </div>
+              </div>
             </div>
 
-            <div className="p-6 rounded-2xl border border-border bg-surface">
-              <div className="w-10 h-10 rounded-lg bg-cream border border-border flex items-center justify-center mb-4">
-                <QrCode className="w-5 h-5 text-accent" />
-              </div>
-              <h2 className="text-lg font-semibold mb-2">Bespoke QR Studio</h2>
-              <p className="text-sm text-ink-muted leading-relaxed">
-                Style dot patterns, eye shapes, gradients, frames, CTA labels, and logos with instant PNG and SVG exports.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl border border-border bg-surface">
-              <div className="w-10 h-10 rounded-lg bg-cream border border-border flex items-center justify-center mb-4">
-                <BarChart3 className="w-5 h-5 text-accent" />
-              </div>
-              <h2 className="text-lg font-semibold mb-2">Clear Click Analytics</h2>
-              <p className="text-sm text-ink-muted leading-relaxed">
-                Track click trends, browsers, device types, and top referrers without invasive raw IP retention.
-              </p>
+            {/* Right Animated Globe Reference Visual */}
+            <div
+              className="lg:col-span-5 animate-velox-fade-up"
+              style={{ animationDelay: '180ms' }}
+            >
+              <HeroGlobeVisual />
             </div>
           </div>
         </section>
+
+        {/* Feature Showcase */}
+        <FeatureShowcase isSignedIn={Boolean(!loading && user)} />
       </main>
 
       <footer className="border-t border-border/80 py-6">
