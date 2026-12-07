@@ -73,14 +73,12 @@ const QRCodePreview = forwardRef(function QRCodePreview({ data, config, size = 2
   useEffect(() => {
     const options = buildQRCodeOptions(data, config, size);
 
-    if (!qrInstanceRef.current) {
-      qrInstanceRef.current = new QRCodeStyling(options);
-      if (containerRef.current) {
-        containerRef.current.innerHTML = '';
-        qrInstanceRef.current.append(containerRef.current);
-      }
-    } else {
-      qrInstanceRef.current.update(options);
+    // Recreate instance so removed options (e.g. gradient off, logo removed)
+    // do not persist through qr-code-styling's deep-merge update().
+    qrInstanceRef.current = new QRCodeStyling(options);
+    if (containerRef.current) {
+      containerRef.current.innerHTML = '';
+      qrInstanceRef.current.append(containerRef.current);
     }
   }, [data, config, size]);
 
