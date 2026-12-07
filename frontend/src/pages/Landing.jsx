@@ -139,9 +139,19 @@ export default function Landing() {
       </main>
 
       <footer className="border-t border-border/80 py-6">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between text-xs text-ink-muted">
-          <span>VELOX</span>
-          <span>Short Links &amp; QR Studio</span>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
+          <span>VELOX &mdash; Short Links &amp; QR Studio</span>
+          <span>
+            Made by{' '}
+            <a
+              href="https://github.com/JiyalPatel"
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-ink hover:text-accent underline underline-offset-4 transition-colors"
+            >
+              JiyalPatel
+            </a>
+          </span>
         </div>
       </footer>
     </div>
